@@ -1,46 +1,36 @@
-
-import React, { useState } from 'react';
-import ProductList from './ProductList';
-import './App.css';
-import AboutUs from './AboutUs';
+import {useState} from 'react';
+import ProductList from './pages/ProductList.jsx';
+import CartItem from './components/CartItem.jsx';
+import {useSelector} from 'react-redux';
+import LandingPage from './pages/LandingPage.jsx';
+import Navbar from './components/Navbar.jsx';
 
 function App() {
-  
-  const [showProductList, setShowProductList] = useState(false);
+	const [view, setView] = useState('landing');
+	const cart = useSelector(state => state.cart.items);
+	const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
 
-  const handleGetStartedClick = () => {
-    setShowProductList(true);
-  };
-
-  const handleHomeClick = () => {
-    setShowProductList(false);
-  };
-
-  return (
-    <div className="app-container">
-      <div className={`landing-page ${showProductList ? 'fade-out' : ''}`}>
-        <div className="background-image"></div>
-        <div className="content">
-         <div className="landing_content">
-         <h1>Welcome To Paradise Nursery</h1>
-          <div className="divider"></div>
-          <p>Where Green Meets Serenity</p>
-         
-          <button className="get-started-button" onClick={handleGetStartedClick}>
-            Get Started
-          </button>
-         </div>
-          <div className="aboutus_container">
-          <AboutUs/>
-          </div>
-          </div>
-
-      </div>
-      <div className={`product-list-container ${showProductList ? 'visible' : ''}`}>
-        <ProductList onHomeClick={handleHomeClick}/>
-      </div>
-    </div>
-  );
+	return (
+		<div className="min-h-screen bg-gray-100">
+			{view === 'landing' ? (
+				<LandingPage onGetStarted={() => setView('products')}/>
+			) : (
+				<>
+					<Navbar
+						cartCount={cartCount}
+						onHomeClick={() => setView('landing')}
+						onPlantsClick={() => setView('products')}
+						onCartClick={() => setView('cart')}
+					/>
+					{view === 'products' ? (
+						<ProductList/>
+					) : (
+						<CartItem onContinueShopping={() => setView('products')}/>
+					)}
+				</>
+			)}
+		</div>
+	);
 }
 
 export default App;
