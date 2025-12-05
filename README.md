@@ -2,6 +2,8 @@
 
 > **Branch:** `main` (Original Version)
 
+> Live Demo: [Preview](https://nalpot.github.io/e-plantShopping)
+
 A React-based e-commerce web application for browsing and purchasing plants. This is the original implementation using traditional CSS files and component structure.
 
 ## 🌿 Overview
@@ -68,11 +70,6 @@ e-plantShopping/
 ```bash
 git clone https://github.com/nalpot/e-plantShopping.git
 cd e-plantShopping
-```
-
-2. **Checkout main branch**
-```bash
-git checkout main
 ```
 
 3. **Install dependencies**
